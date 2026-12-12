@@ -1,53 +1,20 @@
----
-dataset_info:
-  features:
-  - name: image
-    dtype: image
-  - name: label
-    dtype:
-      class_label:
-        names:
-          '0': anthracnose
-          '1': bacterial spot
-          '2': downy mildew
-          '3': healthy
-          '4': pest damage
-  splits:
-  - name: train
-    num_bytes: 1438062855
-    num_examples: 17291
-  download_size: 1438727744
-  dataset_size: 1438062855
-configs:
-- config_name: default
-  data_files:
-  - split: train
-    path: data/train-*
-license: cc-by-4.0
-task_categories:
-- image-classification
-size_categories:
-- 10K<n<100K
-tags:
-- agml
-- agriculture
-- observation-level-leaf
----
-# Spinach Classification
+# UAS Pengolahan Citra Digital - Klasifikasi Penyakit Daun Bayam
+Nama: Wahyu_Adhi_antomo
+NIM : 241011400776
 
-RGB images of Spinach captured with a handheld camera, labelled with one class per image. The dataset contains 17,291 images across 5 classes: anthracnose, bacterial spot, downy mildew, healthy, pest damage.
+Model : EfficientNet-B0 pretrained ImageNet (PyTorch), 100 epoch
+Kelas : anthracnose, bacterial_spot, downy_mildew, healthy, pest_damage
+Bobot : best.pt
 
-This dataset is indexed on https://project-agml.github.io/ as part of the AgML python library.
+## Isi folder
+- best.pt            : bobot terbaik hasil training
+- app.py             : aplikasi (Gradio) yang memakai best.pt
+- requirements.txt   : daftar library
+- hasil/             : log training, grafik, classification report, confusion matrix (validation & test)
+- contoh_gambar/     : contoh gambar uji
+- notebook .ipynb    : kode training (jika tersalin)
 
-## Source
-
-- Dataset: https://data.mendeley.com/datasets/ymtzd8cf6x/1
-
-**Level of observation:** leaf
-
-The dataset itself can be cited as:
-
-Kulkarni, Pradnya Vishram; Gohokar, Vinaya (2026), “Spinach Dataset”, Mendeley Data, V1, doi: 10.17632/ymtzd8cf6x.1
-
-
-*This dataset was reformatted from its original format to match HuggingFace standards.*
+## Menjalankan aplikasi
+pip install -r requirements.txt
+python app.py
+Buka alamat lokal yang muncul (http://127.0.0.1:7860), lalu unggah foto daun bayam.
